@@ -11,7 +11,7 @@ research-technology-rogue-experimental-equipment = Experimental PDV Equipment
 research-technology-rogue-jaws = Advanced Jaws of Life
 research-technology-rogue-basic-guns = Basic Ballistics
 research-technology-rogue-thermals = Thermal Imaging
-research-technology-pdv-basic-module = PDV Basic Cyborg Module Developpment
+research-technology-pdv-basic-cyborg = PDV Basic Cyborg Development
 
 # T2 rogue
 research-technology-rogue-advanced-guns = Advanced Ballistics

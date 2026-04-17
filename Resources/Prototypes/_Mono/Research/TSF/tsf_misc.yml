@@ -109,14 +109,14 @@
   position: 12, -3
 
 - type: technology
-  id: TSFBasicBorgModule
-  name: research-technology-tsfmc-basic-module
-  entityIcon: BorgModuleTSFStandardWeapon
+  id: TSFBasicBorg
+  name: research-technology-tsfmc-basic-cyborg
+  entityIcon: BorgChipTSF
   discipline: TsfmcGear
   tier: 1
   cost: 10000
   recipeUnlocks:
-  - BasicBorgCombatModuleTSF
+  - BasicBorgTSF
   technologyPrerequisites:
   - UniversalMaterialResearchT1
   position: 12, -4
@@ -132,5 +132,5 @@
   - AdvancedBorgCombatModuleTSF
   technologyPrerequisites:
   - UniversalMaterialResearchT3
-  - TSFBasicBorgModule
+  - TSFBasicBorg
   position: 14, 11

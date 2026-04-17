@@ -13,7 +13,7 @@ research-technology-tsfmc-guns = Standard Ballistics Production
 research-technology-tsfmc-forensics = Forensics Analysis Devices
 research-technology-tsfmc-portable-recharger = Portable Recharger
 research-technology-tsfmc-motion-detector = Biosignature IFF Technology
-research-technology-tsfmc-basic-module = TSFMC Basic Cyborg Module Developpment
+research-technology-tsfmc-basic-cyborg = TSFMC Basic Cyborg Development
 
 # T2 TSFMC
 research-technology-tsfmc-advanced-weapons = Advanced Portable Weapons Technology
@@ -26,4 +26,4 @@ research-technology-tsfmc-altair-voucher = Altair Procurement LPC
 research-technology-tsfmc-flyssa-voucher = Flyssa Procurement LPC
 research-technology-tsfmc-super-weapons = State-of-the-art Weapons Manufacturing
 research-technology-tsfmc-synthalloy = Experimental Material Science
-research-technology-tsfmc-advanced-module = TSFMC Advanced Cyborg Module Developpment
+research-technology-tsfmc-advanced-module = TSFMC Advanced Cyborg Module Development
