@@ -153,13 +153,13 @@
     redemptionsLeft: 2
     access: # note - removed HOS/colonel access to prevent free flyssa (its only ship that uses HOS access, so it should be fine)
     - Armory
-    - Sergeant
-    - Bailiff
+    - TsfFTL
+    - TsfCaptain
     - Security
     vessels:
     - Altair
     accessGroups:
-    - GeneralNfsdAccess
+    - GeneralTsfAccess
 
 - type: entity
   parent: BaseShipLPC
@@ -282,7 +282,7 @@
     - Inertia
   - type: StaticPrice
     vendPrice: 30000
-    
+
 - type: entity
   parent: BaseShipLPC
   id: ShipVoucherSnakelet

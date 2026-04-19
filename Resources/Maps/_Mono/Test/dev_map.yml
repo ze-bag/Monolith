@@ -7888,13 +7888,6 @@ entities:
     - type: Transform
       pos: -4.5,2.5
       parent: 2
-- proto: SpawnPointPilot
-  entities:
-  - uid: 1141
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
 - proto: SpawnPointPirate
   entities:
   - uid: 1142
@@ -7926,13 +7919,6 @@ entities:
 - proto: SpawnPointPrisonGuard
   entities:
   - uid: 1146
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: SpawnPointPublicAffairsLiaison
-  entities:
-  - uid: 1147
     components:
     - type: Transform
       pos: -4.5,2.5

@@ -59,8 +59,8 @@
     tags:
     - Security
     - Armory
-    - Sergeant
-    - Bailiff
+    - TsfFTL
+    - TsfCaptain
     - Medical
     - Chemistry
     - TsfmcEngineering
@@ -71,7 +71,7 @@
     - Mercenary
     - Captain
   - type: AccessReader
-    access: [["Security"], ["Armory"], ["Sergeant"], ["Bailiff"], ["TsfmcEngineering"], ["Brig"]]
+    access: [["Security"], ["Armory"], ["TsfFTL"], ["TsfCaptain"], ["TsfmcEngineering"], ["Brig"]]
   - type: IntrinsicRadioTransmitter
     channels:
     - Common
@@ -123,7 +123,7 @@
     - PirateNF
   - type: Access
     tags:
-    - Pirate
+    - PDVBase
     - PDVCommand
     - GrandVizier
     - Mercenary

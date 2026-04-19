@@ -1,0 +1,92 @@
+#Mono, PDV PDAs and a few other trinkets that are used by the faction
+
+- type: loadoutGroup
+  id: RakhshanPDA
+  name: loadout-group-contractor-id
+  hidden: true # No point in showing this, it gets auto-selected.
+  loadouts:
+  - PDVRakhshanPDVRakhshanPDA
+  fallbacks:
+  - PDVRakhshanPDVRakhshanPDA
+
+- type: loadoutGroup
+  id: PirateFace
+  name: loadout-group-contractor-face
+  minLimit: 0
+  loadouts:
+  - ContractorClothingMaskBreath
+  - ContractorClothingMaskBreathMedical
+  - ContractorClothingMaskGas
+  subgroups: # mono
+  - MercenaryFace
+
+- type: loadoutGroup
+  id: PirateTrinkets
+  name: loadout-group-contractor-trinkets
+  minLimit: 0
+  maxLimit: 3
+  loadouts:
+  - PirateNFPouchPirate
+  subgroups:
+  - ContractorTrinkets
+
+# Pirate Captain loadouts
+
+- type: loadoutGroup
+  id: GrandVizierPDA
+  name: loadout-group-contractor-id
+  hidden: true # No point in showing this, it gets auto-selected.
+  loadouts:
+  - PDVGrandVizierPDVGrandVizierPDA
+  fallbacks:
+  - PDVGrandVizierPDVGrandVizierPDA
+
+- type: loadoutGroup
+  id: PirateCaptainWallet
+  name: loadout-group-contractor-wallet
+  hidden: true # No point in showing this, it gets auto-selected.
+  loadouts:
+  - PirateCaptainClothingWalletLeatherPirate
+  fallbacks:
+  - PirateCaptainClothingWalletLeatherPirate
+
+- type: loadoutGroup
+  id: PirateCaptainTrinkets
+  name: loadout-group-contractor-trinkets
+  minLimit: 0
+  maxLimit: 3
+  loadouts:
+  - PirateNFPouchPirateCaptain
+  subgroups:
+  - ContractorTrinkets
+
+# Pirate First Mate loadouts
+
+- type: loadoutGroup
+  id: AsvaranPDA
+  name: loadout-group-contractor-id
+  hidden: true # No point in showing this, it gets auto-selected.
+  loadouts:
+  - PDVAsvaranPDVAsvaranPDA
+  fallbacks:
+  - PDVAsvaranPDVAsvaranPDA
+
+# PDV Additions
+
+- type: loadoutGroup
+  id: PDVInfiltratorPDA
+  name: loadout-group-contractor-id
+  hidden: true # No point in showing this, it gets auto-selected.
+  loadouts:
+  - PDVSpasakaPDVSpasakaPDA
+  fallbacks:
+  - PDVSpasakaPDVSpasakaPDA
+
+- type: loadoutGroup
+  id: PDVDenasvarPDA
+  name: loadout-group-contractor-id
+  hidden: true # No point in showing this, it gets auto-selected.
+  loadouts:
+  - PDVDenasvarPDVDenasvarPDA
+  fallbacks:
+  - PDVDenasvarPDVDenasvarPDA

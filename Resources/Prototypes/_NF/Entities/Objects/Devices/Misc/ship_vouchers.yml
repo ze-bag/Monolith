@@ -40,9 +40,9 @@
     consoleType: Security
     companyName: TSF
     access:
-    - Sergeant # Frontier
+    - TsfFTL # Frontier
     accessGroups: # Frontier
-    - GeneralNfsdAccess # Frontier
+    - GeneralTsfAccess # Frontier
 
 - type: entity
   parent: ShipVoucherNfsdSergeant
@@ -58,10 +58,10 @@
     companyName: TSF
     access:
     - Armory
-    - Sergeant # Frontier
-    - Bailiff # Frontier
+    - TsfFTL # Frontier
+    - TsfCaptain # Frontier
     accessGroups: # Frontier
-    - GeneralNfsdAccess # Frontier
+    - GeneralTsfAccess # Frontier
 
 # Service voucher
 - type: entity

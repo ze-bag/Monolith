@@ -1,0 +1,5 @@
+#i have no idea what this does but i ain't touching it
+- type: roleType
+  id: EmotionalSupportPet
+  name: role-type-emotional-support-pet-name
+  color: lightpink

@@ -37,7 +37,7 @@
   name: pilot ID card
   components:
   - type: PresetIdCard
-    job: Pilot
+    job: Contractor
   - type: Sprite
     sprite: _NF/Objects/Misc/id_cards.rsi
     layers:
@@ -62,19 +62,6 @@
     sprite: _NF/Objects/Misc/id_cards.rsi
   - type: Item
     heldPrefix: silver
-
-- type: entity
-  parent: IDCardStandard
-  id: PublicAffairsIDCard
-  name: public affairs liaison ID card
-  components:
-  - type: PresetIdCard
-    job: PublicAffairsLiaison
-  - type: Sprite
-    sprite: _NF/Objects/Misc/id_cards.rsi
-    layers:
-    - state: nfsd
-    - state: idpublicaffairsliaison
 
 - type: entity
   parent: IDCardStandard
@@ -166,7 +153,7 @@
   name: TSFMC detective ID card
   components:
   - type: PresetIdCard
-    job: NFDetective
+    job: Detective
   - type: Sprite
     sprite: _NF/Objects/Misc/id_cards.rsi
     layers:
@@ -207,7 +194,7 @@
   id: CCServiceWorkerNFIDCard #Mono
   name: colossus sector service ID card
   description: An identification card belonging to a service worker in the Colossus Sector.
-  components: 
+  components:
   - type: PresetIdCard
     job: ServiceWorker
   - type: Sprite

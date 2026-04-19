@@ -11,3 +11,54 @@
   - Security
   - Mercenary # Frontier
   - Captain # Frontier
+
+- type: accessLevel
+  id: TsfFTL
+  name: id-card-access-level-tsf-ftl
+  
+- type: accessLevel
+  id: TsfCaptain
+  name: id-card-access-level-tsf-captain
+  
+- type: accessLevel
+  id: TsfColonel
+  name: id-card-access-level-tsf-colonel
+
+- type: accessGroup
+  id: RecruitTsfAccess
+  tags:
+  - Maintenance
+  - External
+  - Security
+  - Brig
+  
+- type: accessGroup
+  id: GeneralTsfAccess
+  tags:
+  - Maintenance
+  - External
+  - Command
+  - Brig
+  - Security
+  - Mercenary # Frontier
+  - Captain # Frontier
+
+- type: accessGroup
+  id: GeneralTsfBrigAccess
+  tags:
+  - Maintenance
+  - External
+  - Brig
+  
+- type: accessGroup
+  id: GeneralTsfCorpsmanAccess
+  tags:
+  - Maintenance
+  - External
+  - Command
+  - Brig
+  - Security
+  - Mercenary # Frontier
+  - Captain # Frontier
+  - Chemistry
+  - Medical
