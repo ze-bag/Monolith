@@ -3,9 +3,9 @@
 - type: vessel
   id: Drakon
   parent: BaseVesselAntag
-  name: NCS Drakon
-  description: A fast brawler with heavy armor and ballistic armaments.
-  price: 85290
+  name: VEF Drakon
+  description: Corvette focused on heavy frontal armor and firepower, employed as the main frontline vessel of the USSP.
+  price: 125000
   category: Medium
   group: Ussp
   access: Mercenary
