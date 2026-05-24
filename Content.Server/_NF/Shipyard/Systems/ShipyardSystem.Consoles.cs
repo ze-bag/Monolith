@@ -35,8 +35,10 @@ using static Content.Shared._NF.Shipyard.Components.ShuttleDeedComponent;
 using Content.Server.Shuttles.Components;
 using Content.Server._NF.Station.Components;
 using System.Text.RegularExpressions;
+using Content.Server._Mono.Economy;
 using Content.Server._Mono.Shipyard;
 using Content.Server.Shuttles.Systems;
+using Content.Server.Stack;
 using Content.Shared.UserInterface;
 using Robust.Shared.Audio.Systems;
 using Content.Shared.Access;
@@ -44,11 +46,15 @@ using Content.Shared._NF.Bank.BUI;
 using Content.Shared._NF.ShuttleRecords;
 using Content.Server.StationEvents.Components;
 using Content.Shared._Mono.Company;
+using Content.Shared._Mono.Economy.Component;
 using Content.Shared.Forensics.Components;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Player;
 using Content.Shared._Mono.Ships.Components;
 using Content.Shared._Mono.Shipyard;
+using Content.Shared._Mono.Traits.Physical; // Mono
+using Content.Shared.Coordinates; // Mono
+using Content.Shared.Stacks; // Mono
 using Content.Shared.Tag;
 using Robust.Shared.Timing;
 
@@ -76,9 +82,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private readonly ShuttleConsoleLockSystem _shuttleConsoleLock = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly TagSystem _tagSystem = default!;
+    [Dependency] private readonly CreditReceiverSystem _cash = default!;
+    [Dependency] private readonly StackSystem _stackSystem = default!; // Mono
 
     private static readonly ProtoId<TagPrototype> CrewedShuttleTag = "CrewedShuttle";
     private static readonly Regex DeedRegex = new(@"\s*\([^()]*\)");
+    private const string CreditPrototype = "Credit"; // Mono
 
     public void InitializeConsole()
     {
@@ -178,6 +187,9 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
+        // Mono - whether we use a voucher or not, we need the current balance here.
+        _cash.TryGetCash(shipyardConsoleUid, out var cash, out var cashBalance);
+
         // Keep track of whether or not a voucher was used.
         // TODO: voucher purchase should be done in a separate function.
         bool voucherUsed = false;
@@ -222,7 +234,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
         else
         {
-            if (bank.Balance <= vessel.Price)
+            if (bank.Balance + cashBalance < vessel.Price) // Mono - Only proceed if we have enough combined funds to buy shit.
             {
                 Del(shuttleUid);
                 ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price)));
@@ -230,13 +242,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 return;
             }
 
-            if (!_bank.TryBankWithdraw(player, vessel.Price))
-            {
-                Del(shuttleUid);
-                ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price)));
-                PlayDenySound(player, shipyardConsoleUid, component);
-                return;
-            }
+            _cash.TryCashPayment(shipyardConsoleUid, vessel.Price, out var remainingDebt, true); // Mono
+            _bank.TryBankWithdraw(player, remainingDebt); // Mono
         }
 
         // Add company information to the shuttle from the ID card or voucher
@@ -431,7 +438,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         var purchaseEv = new ShipyardShuttlePurchaseEvent(shuttleUid, player); // Mono: half of this shit could be an event.
         RaiseLocalEvent(purchaseEv);
-        RefreshState(shipyardConsoleUid, bank.Balance, true, name, sellValue, targetId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed);
+        RefreshState(shipyardConsoleUid, bank.Balance, cashBalance, true, name, sellValue, targetId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed); // Mono
     }
 
     private void TryParseShuttleName(ShuttleDeedComponent deed, string name)
@@ -552,8 +559,18 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
             bill = int.Max(0, bill);
 
-            _bank.TryBankDeposit(player, bill);
-            PlayConfirmSound(player, uid, component);
+            if (HasComp<IronmanComponent>(args.Actor)) // Mono start - Ironman players cannot access their bank, so they need physical money
+            {
+                //spawn the cash stack for Ironman players
+                _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low, $"{ToPrettyString(player):actor} withdrew {bill} from {ToPrettyString(uid)}");
+                var stackPrototype = _prototypeManager.Index<StackPrototype>(CreditPrototype);
+                _stackSystem.Spawn(bill, stackPrototype, uid.ToCoordinates());
+            }
+            else
+            {
+                _bank.TryBankDeposit(player, bill);
+                PlayConfirmSound(player, uid, component);
+            } // Mono end
         }
 
         var name = GetFullName(deed);
@@ -577,7 +594,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             refreshId = null;
         }
 
-        RefreshState(uid, bank.Balance, true, null, 0, refreshId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed);
+        RefreshState(uid, bank.Balance, _cash.GetCashBalance(uid), true, null, 0, refreshId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed); // Mono
     }
 
     /// <summary>
@@ -643,7 +660,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             // For now we'll just let them see the cooldown message when they try to use it
         }
 
-        RefreshState(uid, bank.Balance, true, fullName, sellValue, targetId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed);
+        RefreshState(uid, bank.Balance, _cash.GetCashBalance(uid), true, fullName, sellValue, targetId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed); // Mono
     }
 
     private void ConsolePopup(EntityUid uid, string text)
@@ -697,7 +714,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
 
         if (args.Container.ID != component.TargetIdSlot.ID)
-            return;
+        {
+            if (!(_cash.TryGetCashSlot(uid, out var slot) && args.Container.ID != slot.Name))
+                return;
+        }
 
         // kind of cursed. We need to update the UI when an Id is entered, but the UI needs to know the player characters bank account.
         if (!TryComp<ActivatableUIComponent>(uid, out var uiComp) || uiComp.Key == null)
@@ -733,9 +753,18 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 sellValue = CalculateShipResaleValue((uid, component), sellValue);
             }
 
+            var cashBalance = 0;
+            if (TryComp<CreditReceiverComponent>(uid, out var receiverComponent)
+                && _cash.CanPayWithCredit((uid, receiverComponent))
+                && _cash.TryGetCashBalance(uid, out var cash)) // Mono
+            {
+                cashBalance = cash.Value;
+            }
+
             var fullName = deed != null ? GetFullName(deed) : null;
             RefreshState(uid,
                 bank.Balance,
+                cashBalance, // Mono
                 true,
                 fullName,
                 sellValue,
@@ -915,10 +944,11 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         return (available, unavailable);
     }
 
-    private void RefreshState(EntityUid uid, int balance, bool access, string? shipDeed, int shipSellValue, EntityUid? targetId, ShipyardConsoleUiKey uiKey, bool freeListings)
+    private void RefreshState(EntityUid uid, int balance, int cashBalance, bool access, string? shipDeed, int shipSellValue, EntityUid? targetId, ShipyardConsoleUiKey uiKey, bool freeListings) // Mono
     {
         var newState = new ShipyardConsoleInterfaceState(
             balance,
+            cashBalance, // Mono
             access,
             shipDeed,
             shipSellValue,
@@ -1070,7 +1100,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
             // Update the UI with the new ship name, preserving the original sell value
             var fullName = GetFullName(deed);
-            RefreshState(uid, balance, true, fullName, originalSellValue, targetId, (ShipyardConsoleUiKey)args.UiKey, false);
+            RefreshState(uid, balance, _cash.GetCashBalance(uid), true, fullName, originalSellValue, targetId, (ShipyardConsoleUiKey)args.UiKey, false); // Mono
 
             _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
                 $"{ToPrettyString(player):actor} renamed ship from '{oldName}' to '{GetFullName(deed)}' via {ToPrettyString(uid)}");
@@ -1148,7 +1178,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             balance = bank.Balance;
 
         // Update the UI
-        RefreshState(uid, balance, true, null, 0, targetId, (ShipyardConsoleUiKey)args.UiKey, false);
+        RefreshState(uid, balance, _cash.GetCashBalance(uid), true, null, 0, targetId, (ShipyardConsoleUiKey)args.UiKey, false); // Mono
 
         _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
             $"{ToPrettyString(player):actor} unassigned deed for ship '{shipName}' from {ToPrettyString(targetId)} via {ToPrettyString(uid)}");
