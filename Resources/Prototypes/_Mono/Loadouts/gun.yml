@@ -769,7 +769,7 @@
   price: 0
   storage:
     back:
-    - AmmoBox45_magnumFMJ
+    - AmmoBox357_magnumFMJ
 
 - type: loadout # Laser Pistol
   id: FactionLaserPistolLoadout

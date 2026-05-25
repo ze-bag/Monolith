@@ -55,7 +55,6 @@
     - WeaponCaseShortMk58Expedition
     - WeaponCaseShortUniversalExpedition
     - WeaponCaseShortPollockExpedition
-    - WeaponCaseShortFaithExpedition
     - WeaponCaseShortArgentiExpedition
     - WeaponCaseShortLaserGunExpedition
     #- WeaponCaseShortHandmadeExpedition
@@ -147,10 +146,7 @@
   - type: RandomSpawner
     prototypes:
     - WeaponCaseShortViper
-    - WeaponCaseShortDeckardExpedition
     - WeaponCaseShortPython
-    - WeaponCaseShortFitzExpedition
-    - WeaponCaseShortLuckyExpedition
     - WeaponCaseLongKammererExpedition
     - WeaponCaseLongRepeaterExpedition
     - WeaponCaseLongAK220 # Mono
@@ -333,7 +329,6 @@
       color: red
   - type: RandomSpawner
     prototypes:
-    - WeaponCaseShortN1984Expedition
     - WeaponCaseShortAntiqueLaserExpedition
     - WeaponCaseLongAk
     - WeaponCaseLongEnforcerExpedition
