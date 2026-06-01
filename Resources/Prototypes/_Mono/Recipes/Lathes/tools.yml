@@ -11,6 +11,8 @@
   result: NaniteApplicatorExperimental
   materials:
     Steel: 500
+    Copper: 1000
+    Lithium: 600
 
 - type: latheRecipe
   parent: BaseToolRecipe
@@ -18,6 +20,8 @@
   result: NaniteApplicatorSyndicate
   materials:
     Steel: 500
+    Copper: 1000
+    Lithium: 600
 
 - type: latheRecipe
   parent: BaseToolRecipe
@@ -27,9 +31,11 @@
     Steel: 2400
     Plastic: 1200
     Glass: 1200
-    Plasteel: 1600
+    Plasteel: 1200
     Plasma: 2000
     Gold: 2000
+    Copper: 1000
+    Lithium: 600
 
 - type: latheRecipe
   parent: BaseToolRecipe
@@ -39,7 +45,9 @@
     Steel: 1600
     Plastic: 800
     Glass: 800
-    Plasteel: 1600
+    Plasteel: 1200
+    Copper: 200
+    Lithium: 200
 
 - type: latheRecipe
   parent: BaseToolRecipe
