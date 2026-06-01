@@ -12,6 +12,7 @@
 #  - ShipyardRuby
   - ShipyardMotleyAnne
   - ShipyardFenrir
+  - ShipyardZiggy
 
 - type: guideEntry
   id: ShipyardArgent
@@ -48,6 +49,11 @@
   name: guide-entry-shipyard-fenrir
   text: "/ServerInfo/_Mono/Guidebook/Shipyard/Fenrir.xml"
 
+- type: guideEntry
+  id: ShipyardZiggy
+  name: guide-entry-shipyard-ziggy
+  text: "/ServerInfo/_Mono/Guidebook/Shipyard/Ziggy.xml"
+  
 - type: guideEntry
   id: ShipyardNFROperation
   name: guide-entry-shipyard-nfr
