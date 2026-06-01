@@ -32,6 +32,9 @@
             "name": "armor4"
         },
         {
+            "name": "armor4_unfinished"
+        },
+        {
             "name": "armor4_broken"
         },
         {
@@ -47,10 +50,22 @@
             "name": "canister_open"
         },
         {
+            "name": "canisterfill1"
+        },
+        {
+            "name": "canisterfill2"
+        },
+        {
             "name": "canister2"
         },
         {
             "name": "canister2_open"
+        },
+        {
+            "name": "canister2fill1"
+        },
+        {
+            "name": "canister2fill2"
         },
         {
             "name": "capacitor1"
@@ -78,6 +93,9 @@
         },
         {
             "name": "electromagnet2"
+        },
+        {
+            "name": "electromagnet2_unfinished"
         },
         {
             "name": "electromagnet3"

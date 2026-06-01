@@ -641,6 +641,9 @@
 - type: Tag
   id: EconomyGood
 
+- type: Tag
+  id: ElectromagnetEconomy2
+
 # Static uplinks
 
 - type: Tag

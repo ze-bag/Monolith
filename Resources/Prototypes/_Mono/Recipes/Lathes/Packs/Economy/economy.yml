@@ -3,3 +3,6 @@
   recipes:
   - ArmorPlateEconomy1Recipe
   - CapsuleEconomyRecipe
+  - MicroprocessorEconomy1Recipe
+  - ElectromagnetEconomy1Recipe
+  - CapacitorEconomy1Recipe
